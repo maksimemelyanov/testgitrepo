@@ -5,7 +5,7 @@ namespace Rivals;
 
 public class RivalsTask
 {
-	private static readonly Point[] possibleDirections =
+	private static readonly Point[] PossibleDirections =
 		{ new Point(0, 1), new Point(0, -1), new Point(1, 0), new Point(-1, 0) };
 	public static IEnumerable<OwnedLocation> AssignOwners(Map map)
 	{
@@ -22,7 +22,7 @@ public class RivalsTask
 		while (queue.Count > 0)
 		{
 			var point = queue.Dequeue();
-			foreach (var direction in possibleDirections)
+			foreach (var direction in PossibleDirections)
 			{
 				var newPoint = point + direction;
 				if (ownedPoints.ContainsKey(newPoint) || !map.InBounds(newPoint) || map.Maze[newPoint.X, newPoint.Y] == MapCell.Wall)
